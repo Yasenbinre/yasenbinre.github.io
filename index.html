@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cash Management Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f1ea;
+      color: #2f2f2f;
+    }
+
+    header {
+      background: #7a5c3e;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    nav {
+      background: #eadfce;
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      background: #7a5c3e;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    nav button:hover {
+      background: #5f452d;
+    }
+
+    .dashboard {
+      display: none;
+      padding: 16px;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    iframe {
+      width: 100%;
+      height: 850px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Cash Management Dashboard</h1>
+    <p>Monitoring Cash Balance, Cash Out, dan Restricted Bank</p>
+  </header>
+
+  <nav>
+    <button onclick="showDashboard('dashboard1')">Cash Balance</button>
+    <button onclick="showDashboard('dashboard2')">Cash Out</button>
+    <button onclick="showDashboard('dashboard3')">Restricted Bank</button>
+  </nav>
+
+  <section id="dashboard1" class="dashboard active">
+    <iframe src="https://datastudio.google.com/reporting/ee98e658-c7a9-458f-8479-7e461ee4432d/page/i0azF"></iframe>
+  </section>
+
+  <section id="dashboard2" class="dashboard">
+    <iframe src="https://datastudio.google.com/reporting/f072eebd-3fcf-4cad-80cf-5e904d7d6369/page/OzPyF"></iframe>
+  </section>
+
+  <section id="dashboard3" class="dashboard">
+    <iframe src="https://datastudio.google.com/u/0/reporting/cb101c5e-454d-4943-a4f0-0dd8f507a546/page/3HeLF"></iframe>
+  </section>
+
+  <script>
+    function showDashboard(id) {
+      const dashboards = document.querySelectorAll('.dashboard');
+      dashboards.forEach(d => d.classList.remove('active'));
+
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
